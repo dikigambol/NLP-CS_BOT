@@ -15,6 +15,10 @@ const chatTimers = {};
 const MIN_DELAY_MS = 30 * 1000;
 const MAX_DELAY_MS = 60 * 1000;
 
+app.get('/', (req, res) => {
+  res.send('Hello World :(')
+})
+
 app.post('/webhook', async (req, res) => {
   const incomingMessage = req.body;
   const chatId = incomingMessage.payload?.from;
