@@ -87,6 +87,11 @@ app.post('/webhook', async (req, res) => {
         {
           model: 'openai/gpt-4o-mini',
           messages: chatSessions[chatId],
+          temperature: 0.7,      // seberapa kreatif/random
+          top_p: 0.95,           // nucleus sampling
+          max_tokens: 1024,      // panjang maksimal jawaban
+          presence_penalty: 0.6, // dorong model bahas hal baru
+          frequency_penalty: 0.5 // hindari pengulangan
         },
         {
           headers: {
